@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+using System.Windows.Forms; 
+
+    namespace project3
+    {
+        public class Storage
+        {
+            //د الخاص بالاسم
+            private string fileName = "data.txt";
+
+            
+            public string FileName
+            {
+                get { return fileName; }
+            }
+
+          //دي بتاعة الحفظ
+            public void Save(List<string> information)
+            {
+                // عشان نتاكد ان الفايل مش فاض!!
+                if (information != null && information.Count > 0)
+            { //File.WriteAllLines  د بيحفظ كل الداتا في الملف   
+              //fileName ده اسم الملف
+              //information دي الداتا او المعلومات الى هتتفحظ
+                  
+                  //جزء الtryو الcatch هنا معناهم او مهمتهم انهم يفحصو الداتا لو كويس ينفذ اما لو مش كويس يعمل ايرور
+                  //وهي عباره عن keyword.
+                try
+
+                    {
+                        File.WriteAllLines(fileName, information);
+                        MessageBox.Show("تم حفظ البيانات بنجاح في الملف.", "نجاح", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                //يفحص عشان لو حصل اي خطأ يظهر لليوزر ان في غلط هنا حصل
+                    catch (Exception ex)
+                    {
+                       
+                        MessageBox.Show("حصل خطأ أثناء الحفظ: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                //عشان لو حصل اي غلط او لو مفيش داتا يظهر لليوزر ان مفيش داتا
+                //بتتحفظ ويرجع يدخل الداتا من اول وجديد(تنبيههه يعني).تم
+                else
+                {
+                    MessageBox.Show("لا يوجد بيانات جديدة لحفظها.", "تنبيه", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+
+            // Load Method  دي بق دالة التحميل عشان نرجع الداتا لليوزر فالمره التانيه
+            public List<string> Load()
+            {
+            //هنا هيعمل خطوات زي الى فوق شويه للتاكيد من الدنيا دي 
+                try
+                {
+                    if (File.Exists(fileName))
+                    {
+                        string[] data = File.ReadAllLines(fileName);
+                        return new List<string>(data);
+                    }
+                    else
+                    {
+                        return new List<string>();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("حصل خطأ أثناء تحميل البيانات: " + ex.Message, "خطأ", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return new List<string>();
+                }
+            }
+        }
+    }
+
